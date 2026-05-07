@@ -1,0 +1,582 @@
+:root {
+    --primario: rgba(255, 164, 175, 1);
+    --secondario: rgba(255, 198, 179, 1);
+    --terziario: rgba(255, 235, 137, 1);
+    --quarto: rgba(166, 255, 166, 1);
+    --quinto: rgba(175, 215, 255, 1);
+    --sesto: rgba(252, 195, 219, 1);
+    --settimo: rgba(255, 41, 67, 1);
+    --ottavo: rgba(255, 112, 64, 1);
+    --nono: rgba(255, 227, 89, 1);
+    --decimo: rgba(97, 217, 97, 1);
+    --undicesimo: rgba(89, 171, 255, 1);
+    --dodicesimo: rgba(255, 140, 189, 1);
+    --text: rgba(0, 0, 0, 1);
+    --sfondo: rgba(255, 255, 255, 1);
+
+    --font-title: 'Dongle', sans-serif;
+    --font-base: 'Archivo Narrow', sans-serif;
+}
+
+/* 1. RESET MARGINI (Rimuove i bordi bianchi fastidiosi) */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-base);
+    background-color: var(--sfondo);
+    color: var(--text);
+    line-height: 1.4;
+}
+
+/* Header */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 5%;
+}
+
+.logo img, .footer-logo img {
+    height: 50px;
+    width: auto;
+    display: block;
+    height: 35px;
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 25px;
+    align-items: center;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--undicesimo);
+    font-weight: bold;
+    font-size: 1.1rem;
+    font-family: var(--font-base);
+}
+
+/* Hero Section - Centrata e Bilanciata */
+.hero {
+    background-color: var(--secondario);
+    /* Diamo un'altezza minima per rendere la fascia più lunga e importante */
+    min-height: 640px; 
+    
+    /* Usiamo Flexbox per centrare tutto perfettamente */
+    display: flex;
+    flex-direction: column;
+    justify-content: center; /* Centra verticalmente */
+    align-items: center;     /* Centra orizzontalmente */
+    
+    padding: 40px 20px;
+    text-align: center;
+    box-sizing: border-box;
+}
+
+.hero-subtitle {
+    font-family: var(--font-title);
+    color: white;
+    font-size: 4rem;
+    margin: 0;
+}
+
+.hero-title {
+    font-family: var(--font-title);
+    color: white;
+    font-size: 7rem;
+    line-height: 0.9;
+    /* Margini bilanciati per distanziare sottotitolo e icone */
+    margin: 10px 0 25px 0; 
+}
+
+.hero-icons {
+    display: block;
+    /* Aumentiamo un po' la dimensione delle icone per riempire meglio lo spazio */
+    max-width: 320px; 
+    height: auto;
+}
+.intro {
+    text-align: left;
+    padding: 60px 10%;
+}
+
+.intro h2 {
+    font-family: var(--font-title);
+    color: var(--secondario);
+    font-size: 4.5rem;
+    letter-spacing: 1px;
+}
+
+.intro-accent {
+    color: var(--secondario);
+    font-size: 2.3rem;
+    margin-bottom: 30px;
+    font-family: var(--font-title);
+    display: block;
+}
+
+.intro-text {
+    font-size: 1.1rem;
+    max-width: 800px;
+    margin: 0;
+    font-family: var(--font-base);
+    line-height: 1.5;
+}
+
+.cards-container {
+    display: grid;
+    /* Crea 3 colonne di uguale larghezza */
+    grid-template-columns: repeat(3, 1fr); 
+    /* Spazio tra le card (orizzontale e verticale) */
+    gap: 40px; 
+    /* Allineamento margini: uguale a quello della Intro (10%) */
+    padding: 0 10% 80px 10%; 
+    max-width: 100%;
+}
+
+/* Regolazione delle Card */
+.card {
+    border: 2px solid;
+    border-radius: 25px; /* Angoli arrotondati come in foto */
+    background-color: var(--sfondo);
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.3s ease; /* Piccolo effetto al passaggio del mouse */
+}
+
+/* L'immagine dentro la card */
+.card img {
+    width: 100%;
+    height: 180px; /* Altezza fissa per uniformare le card */
+    object-fit: cover;
+    padding: 12px; /* Crea quel "bordino" bianco tra immagine e cornice */
+    border-radius: 30px; /* Arrotonda anche l'immagine */
+}
+
+.card-body {
+    padding: 10px 20px 25px 20px;
+    text-align: center; /* Testo a sinistra dentro la card */
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+
+}
+
+.card-date {
+    font-size: 1.4rem;
+    color: #666;
+    font-family: var(--font-title);
+    font-weight: lighter;
+    text-align: left;
+}
+
+.card h3 {
+    font-family: var(--font-title); /* O var(--font-title) se preferisci */
+    font-weight: bold;
+    font-size: 2rem;
+    margin: 5px 0 10px 0;
+    line-height: 1;
+    text-align: left;
+}
+
+.card p {
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+    line-height: 1;
+    font-family: var(--font-title);
+    font-weight: lighter;
+    text-align: left;
+    flex-grow: 1;
+}
+
+/* Il contenitore deve forzare la centratura */
+.button-container {
+    display: flex;
+    justify-content: center; /* Centra orizzontalmente in ambiente Flex */
+    align-items: center;     /* Centra verticalmente se necessario */
+    width: 100%;             /* Occupa tutta la larghezza della card */
+    margin-top: auto;        /* Spinge il blocco in fondo */
+    padding-top: 20px;
+}
+
+/* Il Pulsante */
+.btn {
+    display: block;          /* Lo trattiamo come blocco per il margine */
+    margin: 0 auto;          /* IL SEGRETO: margini automatici destra/sinistra centrano l'elemento */
+    width: fit-content;      /* Si stringe attorno al testo "scopri l'epoca" */
+    
+    padding: 10px 30px;
+    border-radius: 50px;
+    color: white;
+    text-decoration: none;
+    font-size: 0.95rem;
+    font-weight: bold;
+    text-transform: lowercase;
+    text-align: center;
+    white-space: nowrap;     /* Impedisce al testo di andare a capo */
+}
+
+/* Sezione Curiosity (Sfondo Rosa) */
+.curiosity-section {
+    background-color: var(--secondario);
+    padding: 60px 10%;
+    margin-top: 40px;
+}
+
+.curiosity-content {
+    display: flex;
+    justify-content: space-between; /* Titolo a sinistra, Bottone a destra */
+    align-items: center;
+    max-width: 1200px;
+}
+
+.curiosity-text h2 {
+    font-family: var(--font-title);
+    color: white;
+    font-size: 4.5rem;
+    line-height: 1;
+}
+
+.curiosity-text p {
+    color: var(--text);
+    font-size: 1.3rem;
+    max-width: 400px; /* Per far andare il testo a capo come in foto */
+    margin-top: 10px;
+}
+
+.btn-white {
+    background-color: white;
+    color: var(--text);
+    padding: 15px 45px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 1.2rem;
+    transition: transform 0.2s;
+    display: inline-block;
+}
+
+/* Citazione con Stella */
+.quote-section {
+    text-align: center;
+    padding: 80px 20px;
+    color: #888;
+}
+
+.star {
+    color: var(--secondario);
+    font-size: 2rem;
+    margin-bottom: 10px;
+}
+
+.quote-section p {
+    font-style: italic;
+    font-size: 1.1rem;
+    font-family: var(--font-base);
+}
+
+/* Footer */
+footer {
+    padding: 60px 10% 20px 10%;
+    border-top: 1px solid #eee;
+}
+
+.footer-main {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 50px;
+}
+
+.footer-logo {
+    font-family: var(--font-title);
+    font-size: 2.5rem;
+    font-weight: bold;
+    color: var(--undicesimo);
+    margin-bottom: 20px;
+}
+
+.footer-column h3 {
+    color: var(--undicesimo);
+    margin-bottom: 15px;
+    font-size: 1.2rem;
+    font-family: var(--font-base);
+}
+
+.footer-column a, .footer-column p {
+    display: block;
+    color: var(--undicesimo);
+    text-decoration: none;
+    margin-bottom: 8px;
+    opacity: 0.7;
+    font-family: var(--font-base);
+}
+
+.footer-bottom {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    padding-top: 20px;
+    border-top: 1px solid #f5f5f5;
+}
+
+.footer-bottom a {
+    color: var(--undicesimo);
+    text-decoration: none;
+    font-size: 0.85rem;
+    opacity: 0.6;
+    font-family: var(--font-base);
+}
+
+.hero-archivio {
+    background-color: var(--quinto);
+    /* Diamo un'altezza minima per rendere la fascia più lunga e importante */
+    min-height: 640px; 
+    
+    /* Usiamo Flexbox per centrare tutto perfettamente */
+    display: flex;
+    flex-direction: column;
+    justify-content: center; /* Centra verticalmente */
+    align-items: center;     /* Centra orizzontalmente */
+    
+    padding: 40px 20px;
+    text-align: center;
+    box-sizing: border-box;
+}
+.intro-archivio h2 {
+    font-family: var(--font-title);
+    color: var(--quinto);
+    font-size: 4.5rem;
+    letter-spacing: 1px;
+}
+.intro-archivio {
+    text-align: left;
+    padding: 60px 10%;
+}
+
+.hero-curiosita {
+    background-color: var(--terziario);
+    /* Diamo un'altezza minima per rendere la fascia più lunga e importante */
+    min-height: 640px; 
+    
+    /* Usiamo Flexbox per centrare tutto perfettamente */
+    display: flex;
+    flex-direction: column;
+    justify-content: center; /* Centra verticalmente */
+    align-items: center;     /* Centra orizzontalmente */
+    
+    padding: 40px 20px;
+    text-align: center;
+    box-sizing: border-box;
+}
+.intro-curiosita h2 {
+    font-family: var(--font-title);
+    color: var(--terziario);
+    font-size: 4.5rem;
+    letter-spacing: 1px;
+}
+.intro-curiosita {
+    text-align: left;
+    padding: 60px 10%;
+}
+
+/* Container Targhette */
+.filter-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+    padding: 20px 10%;
+    margin-bottom: 40px;
+}
+
+.badge {
+    padding: 8px 25px;
+    border-radius: 50px;
+    font-family: var(--font-title);
+    font-weight: bold;
+    font-size: 1.5rem;
+    color: var(--text);
+    border: 2px solid rgba(0,0,0,0.1); /* Bordino leggero come in foto */
+    cursor: pointer;
+}
+
+/* Griglia Card Informative */
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    padding: 0 10% 80px 10%;
+}
+
+.info-card {
+    border: 3px solid; /* Il colore è definito inline nell'HTML */
+    border-radius: 40px;
+    padding: 40px 30px;
+    text-align: center;
+    min-height: 250px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.info-card h3 {
+    font-family: var(--font-title);
+    font-size: 3rem;
+    margin-bottom: 20px;
+    font-weight: bold;
+}
+
+.info-card p {
+    font-family: var(--font-base);
+    font-size: 1rem;
+    line-height: 1.4;
+    color: var(--text);
+}
+
+/* Hero specifica per le pagine di approfondimento */
+.hero-detail {
+    background-color: var(--undicesimo); /* L'azzurro del marchio/link */
+    padding: 60px 10%;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    justify-content: left;
+    align-items: left;
+}
+
+.hero-detail-subtitle {
+    font-family: var(--font-title);
+    color: white;
+    font-size: 2rem;
+    margin: 0;
+    text-transform: none;
+    opacity: 0.9;
+}
+
+.hero-detail-title {
+    font-family: var(--font-title);
+    color: white;
+    font-size: 4.5rem;
+    line-height: 1;
+    margin: 10px 0 0 0;
+    text-transform: uppercase; /* Per essere fedele al maiuscolo della foto */
+}
+
+/* Sezione Testo Introduttivo */
+.intro-text-section {
+    padding: 80px 10%;
+    line-height: 1.6;
+    color: var(--text);
+    font-family: var(--font-base);
+    margin: 0;
+    max-width: 900px;
+}
+
+.intro-text-section p {
+    margin-bottom: 25px;
+    font-size: 1.1rem;
+    text-align: left; /* Per l'effetto pulito del blocco testo */
+}
+
+/* Titolo Sezione */
+.section-title-blue {
+    text-align: center;
+    color: var(--undicesimo); /* Azzurro della Hero */
+    font-family: var(--font-title);
+    font-size: 2.8rem;
+    margin-bottom: 50px;
+}
+
+/* --- GRIGLIA E CARD ORIZZONTALI (DEFINITIVO) --- */
+
+.horizontal-cards-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* Due colonne per riga */
+    gap: 40px; /* Distanza tra le card */
+    padding: 0 10% 100px 10%; /* Margine laterale coerente al 10% */
+}
+
+.h-card {
+    display: flex; /* Divide la card in due sezioni affiancate */
+    background: white;
+    border: 2px solid var(--undicesimo); /* Bordo azzurro */
+    border-radius: 40px; /* Angoli molto arrotondati */
+    overflow: hidden; /* Taglia l'immagine seguendo i bordi arrotondati */
+    height: 250px; /* Altezza fissa per allineare tutte le card */
+    align-items: stretch;
+}
+
+/* 1. SEZIONE TESTO (Sinistra) */
+.h-card-info {
+    flex: 1; /* Prende esattamente il 50% dello spazio */
+    padding: 45px; /* Respiro abbondante dai bordi */
+    display: flex;
+    flex-direction: column;
+    justify-content: center; /* Centra il testo verticalmente */
+    background-color: white;
+}
+
+.h-card-info h3 {
+    font-family: var(--font-title);
+    font-weight: 800;
+    font-size: 3rem;
+    margin-bottom: 15px;
+    color: #000;
+    line-height: 0.8;
+}
+
+.h-card-info p {
+    font-family: var(--font-title);
+    font-size: 1.8rem;
+    line-height: 0.8;
+    margin-bottom: 30px;
+    color: var(--text);
+    font-weight: lighter;
+}
+
+/* 2. SEZIONE IMMAGINE (Destra) */
+.h-card-img {
+    flex: 1; /* Prende l'altro 50% dello spazio */
+    overflow: hidden;
+    position: relative;
+}
+
+.h-card-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* L'immagine riempie il riquadro senza lasciare vuoti */
+    object-position: center; /* Centra l'inquadratura sull'oggetto */
+}
+
+/* 3. PULSANTE ARANCIONE */
+.btn-orange {
+    background-color: var(--ottavo);
+    color: white;
+    padding: 12px 30px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 0.95rem;
+    width: fit-content;
+}
+
+/* RESPONSIVE: Su schermi piccoli le card diventano una sotto l'altra */
+@media (max-width: 1024px) {
+    .horizontal-cards-grid {
+        grid-template-columns: 1fr;
+    }
+    .h-card {
+        height: auto; /* Altezza flessibile su mobile */
+        flex-direction: column; /* Testo sopra, immagine sotto */
+    }
+    .h-card-img {
+        height: 250px; /* Altezza immagine fissa su mobile */
+    }
+}
